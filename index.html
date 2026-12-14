@@ -3,103 +3,483 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thresholds — Thomas Alexander</title>
-<meta name="description" content="Photographs and words from the space between one moment and the next.">
+<title>Thresholds | Thomas Alexander</title>
+<meta name="description" content="Fragments, parallel truths, and the question of where we are heading. Writing on books, art, mystery and philosophy.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thresholds | Thomas Alexander">
+<meta property="og:description" content="Fragments, parallel truths, and the question of where we are heading.">
+<meta name="theme-color" content="#0D0C0B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   THRESHOLDS: a modern Renaissance studiolo
+   Candlelit study, deep space, manuscript pigments.
+   ===================================================== */
+:root{
+  --obsidian:#0D0C0B;     /* deep cosmic obsidian */
+  --walnut:#151311;       /* aged walnut */
+  --parchment:#EDE5D4;    /* antique parchment */
+  --ink-light:#F2ECE1;    /* ink on dark */
+  --ink-dark:#1A1816;     /* ink on parchment */
+  --gold:#C59B5F;         /* tesseract gold */
+  --brass:#8A683A;        /* astrolabe brass (lines, frames, large type) */
+  --brass-ink:#6F4F28;    /* brass darkened for small text on parchment */
+  --lapis:#263849;        /* lapis lazuli */
+  --verdigris:#3D524A;    /* alchemical verdigris */
+  --ease:cubic-bezier(.22,1,.36,1);
+
+  --f-display:'Cormorant Garamond',Georgia,serif;
+  --f-text:'Newsreader',Georgia,serif;
+  --f-inscr:'Cinzel','Trajan Pro',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--obsidian);color:var(--ink-light);font-family:var(--f-text);font-size:20px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--gold);text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* film grain over everything, very faint */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* the curtain used when entering the studiolo */
+.curtain{position:fixed;inset:0;background:var(--obsidian);z-index:80;opacity:0;pointer-events:none;transition:opacity .75s var(--ease)}
+.curtain.on{opacity:1}
+
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70}
+.progress span{display:block;height:100%;width:0;background:var(--gold)}
+
+/* ---------- coordinates: the golden thread between chambers ---------- */
+.coords{position:fixed;z-index:60}
+.coords ol{list-style:none;margin:0;padding:0}
+.coords a{display:flex;align-items:center;color:var(--ink-light)}
+.coords .n{font-family:var(--f-inscr);font-size:.72rem;letter-spacing:.14em;opacity:.7}
+.coords .s{display:none}
+.coords .node{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);background:var(--obsidian);position:relative;z-index:1;transition:background .7s var(--ease),box-shadow .7s var(--ease)}
+.coords a.on .node{background:var(--gold);box-shadow:0 0 14px rgba(197,155,95,.6)}
+.coords .l{font-family:var(--f-display);font-style:italic;font-size:1.15rem;white-space:nowrap;overflow:hidden;max-width:0;opacity:0;transition:max-width .7s var(--ease),opacity .7s var(--ease)}
+.coords a:hover .l,.coords a:focus-visible .l,.coords a.on .l{max-width:14em;opacity:1}
+
+@media(min-width:1100px){
+  .coords{right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%)}
+  .coords ol{position:relative}
+  .coords ol::before{content:'';position:absolute;right:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,transparent,var(--brass) 14%,var(--brass) 86%,transparent)}
+  .coords li{margin:20px 0}
+  .coords a{justify-content:flex-end;gap:12px}
+  .coords .l{order:1}.coords .n{order:2}.coords .node{order:3}
+}
+@media(max-width:1099px){
+  .coords{top:0;left:0;right:0;background:rgba(13,12,11,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(197,155,95,.25)}
+  .coords ol{display:flex;justify-content:center;gap:clamp(16px,5vw,38px);padding:12px 12px 10px}
+  .coords .n,.coords .l,.coords .node{display:none}
+  .coords .s{display:inline;font-family:var(--f-display);font-style:italic;font-size:1.05rem;opacity:.8;transition:color .7s var(--ease),opacity .7s var(--ease)}
+  .coords a.on .s{color:var(--gold);opacity:1}
+}
+
+/* ---------- 00 The Threshold ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#16130f 0%,var(--obsidian) 70%)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;text-align:center;padding:60px 24px 0}
+.hero-content::before{content:'';position:absolute;inset:-26% -36%;background:radial-gradient(closest-side,rgba(13,12,11,.86),rgba(13,12,11,0));z-index:-1}
+.hero h1{font-family:var(--f-inscr);font-weight:400;font-size:clamp(2rem,7.2vw,5.8rem);letter-spacing:.22em;padding-left:.22em;margin:0 0 .35em;line-height:1.05;color:var(--ink-light)}
+.hero .sub{font-family:var(--f-display);font-style:italic;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.45;max-width:26ch;margin:0 auto 2.2rem;color:rgba(242,236,225,.92);text-wrap:balance}
+.enter{display:inline-block;font-family:var(--f-inscr);font-size:.86rem;letter-spacing:.24em;padding:15px 30px 14px 34px;color:var(--gold);border:1px solid rgba(197,155,95,.7);background:transparent;cursor:pointer;transition:background .7s var(--ease),box-shadow .7s var(--ease),color .7s var(--ease)}
+.enter:hover,.enter:focus-visible{background:rgba(197,155,95,.1);box-shadow:inset 0 0 0 1px var(--gold),0 0 28px rgba(197,155,95,.18);color:var(--ink-light)}
+.hero .by{margin:2.4rem 0 0;font-family:var(--f-inscr);font-size:.78rem;letter-spacing:.3em;color:rgba(197,155,95,.85)}
+.readout{position:absolute;left:clamp(16px,3vw,40px);bottom:24px;z-index:2;font-family:var(--f-inscr);font-size:.7rem;letter-spacing:.16em;color:rgba(197,155,95,.7);font-variant-numeric:lining-nums}
+@media(max-width:1099px){.readout{display:none}}
+
+/* ---------- shared ---------- */
+.chamber{position:relative;padding:clamp(80px,13vh,150px) clamp(16px,5vw,56px)}
+.head{text-align:center;margin:0 auto clamp(34px,6vh,60px);max-width:46rem}
+.h2{font-family:var(--f-inscr);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:.18em;padding-left:.18em;margin:0;color:var(--ink-light)}
+.head .lede{font-family:var(--f-display);font-style:italic;font-size:1.35rem;line-height:1.5;margin:12px 0 0;color:rgba(242,236,225,.82)}
+.orn{display:block;width:150px;height:14px;margin:22px auto 0;color:var(--gold)}
+
+/* ---------- 01 The Studiolo ---------- */
+.mode{display:flex;justify-content:center;gap:6px;margin:30px auto 0}
+.mode button{font-family:var(--f-inscr);font-size:.74rem;letter-spacing:.2em;color:rgba(242,236,225,.75);background:none;border:1px solid transparent;padding:10px 18px 9px;cursor:pointer;transition:color .7s var(--ease),border-color .7s var(--ease),box-shadow .7s var(--ease)}
+.mode button:hover{color:var(--ink-light)}
+.mode button[aria-pressed="true"]{color:var(--gold);border-color:rgba(197,155,95,.6)}
+
+.folio{--f-bg:var(--parchment);--f-ink:var(--ink-dark);--f-rub:var(--brass-ink);--f-frame:rgba(138,104,58,.75);--f-frame2:rgba(138,104,58,.32);--f-cap:#E9CE9B;
+  position:relative;max-width:840px;margin:0 auto;color:var(--f-ink);background-color:var(--f-bg);
+  padding:clamp(54px,7.5vw,92px) clamp(26px,8.5vw,92px);
+  box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(197,155,95,.4);
+  transition:background-color .9s var(--ease),color .9s var(--ease)}
+.folio.night{--f-bg:var(--walnut);--f-ink:var(--ink-light);--f-rub:var(--gold);--f-frame:rgba(197,155,95,.6);--f-frame2:rgba(197,155,95,.24)}
+.folio .paper{position:absolute;inset:0;pointer-events:none;transition:opacity .9s var(--ease);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.folio.night .paper{opacity:0}
+.folio::before{content:'';position:absolute;inset:14px;border:1px solid var(--f-frame);pointer-events:none;transition:border-color .9s var(--ease)}
+.folio::after{content:'';position:absolute;inset:20px;border:1px solid var(--f-frame2);pointer-events:none;transition:border-color .9s var(--ease)}
+.corner{position:absolute;width:30px;height:30px;fill:none;stroke:var(--f-rub);stroke-width:1.2;z-index:1;transition:stroke .9s var(--ease)}
+.corner circle{fill:var(--f-rub);stroke:none}
+.corner.tl{top:12px;left:12px}.corner.tr{top:12px;right:12px;transform:scaleX(-1)}
+.corner.bl{bottom:12px;left:12px;transform:scaleY(-1)}.corner.br{bottom:12px;right:12px;transform:scale(-1,-1)}
+.folio > *:not(.paper):not(.corner){position:relative;z-index:1}
+
+.folio .ftitle{font-family:var(--f-inscr);font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.2em;padding-left:.2em;text-align:center;margin:0}
+.folio .orn{color:var(--f-rub);transition:color .9s var(--ease)}
+
+.movements{position:relative;max-width:66ch;margin:clamp(34px,5vw,52px) auto 0}
+.movement{position:relative;margin:0 0 3.1rem}
+.movement:last-child{margin-bottom:0}
+.movements::before{content:'';position:absolute;left:-46px;top:16px;bottom:12px;width:1px;background:linear-gradient(to bottom,transparent,var(--verdigris) 5%,var(--verdigris) 95%,transparent)}
+.movement h3{display:flex;align-items:baseline;gap:16px;margin:0 0 1.1rem;font-weight:400;position:relative}
+.movement h3::before{content:'';position:absolute;left:-51px;top:.7em;width:11px;height:11px;border-radius:50%;border:1px solid var(--f-rub);background:var(--f-bg);transition:background-color .9s var(--ease),border-color .9s var(--ease)}
+.mnum{font-family:var(--f-inscr);font-size:1.05rem;letter-spacing:.12em;color:var(--f-rub);transition:color .9s var(--ease)}
+.mtitle{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:clamp(1.65rem,3.1vw,2.15rem);line-height:1.2}
+.movement p{margin:0 0 1.15em;text-align:left;hyphens:none;text-wrap:pretty}
+.movement p:last-child{margin-bottom:0}
+@media(max-width:1000px){.movements::before,.movement h3::before{display:none}}
+@media(max-width:600px){.folio{font-size:18.5px}.lead::first-letter{font-size:3.5em}}
+
+/* illuminated initial: lapis block, gilded letter */
+.lead::first-letter{float:left;font-family:var(--f-display);font-weight:600;font-size:4.5em;line-height:.8;color:var(--f-cap);background:var(--lapis);padding:.09em .13em .05em;margin:.07em .14em 0 .04em;border:1px solid var(--brass);box-shadow:0 0 0 3px var(--f-bg),0 0 0 4px var(--brass)}
+
+/* ---------- 02 The Midnight Library ---------- */
+.library{background:var(--walnut);overflow:hidden}
+.chart{position:absolute;width:min(1100px,130vw);aspect-ratio:1;right:-22%;top:50%;transform:translateY(-50%);color:var(--brass);opacity:.13;pointer-events:none}
+.cabinet{position:relative;z-index:1;max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(197,155,95,.3)}
+.drawer{padding:clamp(28px,4vw,48px) clamp(24px,4vw,44px);border-right:1px solid rgba(197,155,95,.3);border-bottom:1px solid rgba(197,155,95,.3);transition:box-shadow .8s var(--ease),background-color .8s var(--ease)}
+.drawer:nth-child(2n){border-right:none}
+.drawer:nth-last-child(-n+2){border-bottom:none}
+.drawer:hover{box-shadow:inset 0 0 0 1px rgba(197,155,95,.55);background:rgba(197,155,95,.04)}
+.drawer h3{font-family:var(--f-inscr);font-weight:500;font-size:1.02rem;letter-spacing:.18em;margin:0 0 14px;color:var(--gold)}
+.drawer p{margin:0}
+.drawer .q{font-family:var(--f-display);font-style:italic;font-size:clamp(1.4rem,2.4vw,1.75rem);line-height:1.35;color:var(--ink-light)}
+.drawer .st{font-family:var(--f-text);font-style:italic;font-size:.95rem;color:var(--gold);opacity:.8;margin-top:16px}
+@media(max-width:700px){.cabinet{grid-template-columns:1fr}.drawer{border-right:none!important;border-bottom:1px solid rgba(197,155,95,.3)!important}.drawer:last-child{border-bottom:none!important}}
+
+/* ---------- 03 The Human Signal ---------- */
+.signal{text-align:center;padding-bottom:70px}
+.signal .big{font-family:var(--f-display);font-style:italic;font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.3;margin:0 auto 12px;max-width:20ch;text-wrap:balance}
+.signal .small{font-size:1.05rem;color:rgba(242,236,225,.78);margin:0 auto 30px;max-width:40ch}
+.signal .mail{font-family:var(--f-display);font-style:italic;font-size:1.55rem;border-bottom:1px solid rgba(197,155,95,.4);padding-bottom:3px;transition:border-color .7s var(--ease)}
+.signal .mail:hover{border-color:var(--gold)}
+.copy{font-family:var(--f-inscr);font-size:.7rem;letter-spacing:.22em;color:rgba(242,236,225,.62);margin:70px 0 0}
+</style>
 </head>
 <body>
 
-  <!-- ============ HERO ============ -->
-  <header class="hero">
-    <div class="hero-frame" id="heroFrame">
-      <img src="train-reading.jpg" alt="A man in a hat reading a book, framed between two train seats." class="hero-img">
-      <div class="hero-scrim"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ornament" viewBox="0 0 160 16">
+    <path d="M0 8H62M98 8H160" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="M80 1L87 8L80 15L73 8Z" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="67" cy="8" r="1.8" fill="currentColor"/>
+    <circle cx="93" cy="8" r="1.8" fill="currentColor"/>
+    <path d="M80 5.4L82.6 8L80 10.6L77.4 8Z" fill="currentColor"/>
+  </symbol>
+  <!-- faint star chart used as a watermark -->
+  <symbol id="chart" viewBox="0 0 600 600">
+    <g fill="none" stroke="currentColor" stroke-width=".8">
+      <circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="235"/><circle cx="300" cy="300" r="180"/>
+      <circle cx="300" cy="300" r="125"/><circle cx="300" cy="300" r="70"/>
+      <path d="M300 10V590M10 300H590M95 95L505 505M505 95L95 505"/>
+      <ellipse cx="300" cy="300" rx="290" ry="110" transform="rotate(-23.4 300 300)"/>
+      <circle cx="300" cy="300" r="283" stroke-dasharray="1.2 11"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="120" cy="190" r="2.4"/><circle cx="188" cy="232" r="1.8"/><circle cx="250" cy="150" r="2.2"/>
+      <circle cx="392" cy="118" r="2.6"/><circle cx="455" cy="205" r="1.8"/><circle cx="470" cy="330" r="2.4"/>
+      <circle cx="388" cy="440" r="2"/><circle cx="262" cy="468" r="2.6"/><circle cx="150" cy="402" r="1.8"/>
+    </g>
+    <path d="M120 190L188 232L250 150L392 118L455 205L470 330" fill="none" stroke="currentColor" stroke-width=".8"/>
+  </symbol>
+</svg>
+
+<nav class="coords" id="coords" aria-label="Chambers">
+  <ol>
+    <li><a href="#threshold" data-target="threshold"><span class="n">00</span><span class="l">The Threshold</span><span class="s">Threshold</span><i class="node"></i></a></li>
+    <li><a href="#studiolo" data-target="studiolo"><span class="n">01</span><span class="l">The Studiolo</span><span class="s">Studiolo</span><i class="node"></i></a></li>
+    <li><a href="#library" data-target="library"><span class="n">02</span><span class="l">The Midnight Library</span><span class="s">Library</span><i class="node"></i></a></li>
+    <li><a href="#signal" data-target="signal"><span class="n">03</span><span class="l">The Human Signal</span><span class="s">Signal</span><i class="node"></i></a></li>
+  </ol>
+</nav>
+
+<!-- ================= 00 THE THRESHOLD ================= -->
+<header class="hero" id="threshold" tabindex="-1">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <h1>Thresholds</h1>
+    <p class="sub">Fragments, parallel truths, and the question of where we are heading.</p>
+    <button class="enter" type="button" id="enter">Enter the Studiolo</button>
+    <p class="by">Thomas Alexander</p>
+  </div>
+  <div class="readout" id="readout" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ================= 01 THE STUDIOLO ================= -->
+<section class="chamber" id="studiolo" tabindex="-1" aria-labelledby="studiolo-h">
+  <div class="head">
+    <h2 class="h2" id="studiolo-h">The Studiolo</h2>
+    <p class="lede">Essays and inquiries, set in movements.</p>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+    <div class="mode" role="group" aria-label="Reading surface">
+      <button type="button" data-mode="parchment" aria-pressed="true">Parchment Folio</button>
+      <button type="button" data-mode="night" aria-pressed="false">Night Study</button>
     </div>
-    <div class="hero-content">
-      <p class="eyebrow">Photography &amp; Writing — Thomas Alexander</p>
-      <h1 class="hero-title">Thresholds</h1>
-      <p class="hero-sub">Photographs and words from the space between one moment and the next.</p>
+  </div>
+
+  <article class="folio" id="folio">
+    <span class="paper" aria-hidden="true"></span>
+    <svg class="corner tl" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28V10C2 5.6 5.6 2 10 2H28"/><circle cx="10" cy="10" r="2.2"/></svg>
+    <svg class="corner tr" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28V10C2 5.6 5.6 2 10 2H28"/><circle cx="10" cy="10" r="2.2"/></svg>
+    <svg class="corner bl" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28V10C2 5.6 5.6 2 10 2H28"/><circle cx="10" cy="10" r="2.2"/></svg>
+    <svg class="corner br" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28V10C2 5.6 5.6 2 10 2H28"/><circle cx="10" cy="10" r="2.2"/></svg>
+
+    <h3 class="ftitle">Prologue</h3>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+
+    <div class="movements">
+
+      <section class="movement">
+        <h3><span class="mnum">I</span><span class="mtitle">The Quiet Burden</span></h3>
+        <p class="lead">After my teenage years, the quiet burden of “staying in the system to survive” led me down paths that, deep in my heart, I never wanted to follow. I am still standing on that same road, wondering—and somewhere along the way, the weight of it made me forget what my inner child always craved: an untamed curiosity about outer space, galaxies, the universe, and the mysteries hidden behind ordinary things.</p>
+      </section>
+
+      <section class="movement">
+        <h3><span class="mnum">II</span><span class="mtitle">Rain, Small Omens &amp; Morning Walks</span></h3>
+        <p>I still remember those school days—a small circle of friends, endless chatter, evening games. The mornings when rain fell early and none of us wanted to get out of bed; all the drama, mischief, and our mothers’ voices acting as our alarm. The long walks to school, the sudden serendipity of finding a Pulchadi grasshopper resting on a schoolbag while a friend swore it meant you were going to be rich, or the quiet superstition of a lone myna crossing your path. Anyone who grew up in India—especially in Kerala—knows the texture of those mornings.</p>
+        <p>There was always an old, familiar bakery or corner shop where classmates gathered to trade gossip, sweets, and small memories. The anxious wait for a childhood crush to pass by, hoping for a brief side glance—and when she finally arrived and returned that smile, it carried enough quiet joy to last an entire week, followed by relentless imitation and teasing from friends. At school, whether we took studies seriously or not, we remained creative, restless, sporty, and alive.</p>
+      </section>
+
+      <section class="movement">
+        <h3><span class="mnum">III</span><span class="mtitle">The Collapse Into the System</span></h3>
+        <p>As time moved on, the system prescribed its rules. We were pushed in separate directions—collecting degrees, specializations, and narrow expertise so we could work, fit in, and trade our time and energy for survival. Most of us slowly lost ourselves inside that race, only to pass the exact same script down to the next generation. And the inner child who once questioned everything, who marveled at the cosmos and read meaning into the smallest signs, quietly grew older.</p>
+        <p>Today, in an era where we increasingly hand over even our own decisions to artificial intelligence—and where Brain-Computer Interfaces are spoken of as the next frontier—I refuse to let any system rule over me or claim a piece of my physical, mental, or spiritual world.</p>
+      </section>
+
+      <section class="movement">
+        <h3><span class="mnum">IV</span><span class="mtitle">A Sanctuary of Layered Wonder</span></h3>
+        <p>Quite recently, I deleted the social media platforms that only consumed my hours and left me drained. This page is my deliberate answer: a quiet, sovereign space on the internet built to reawaken that aging inner child and bring back the enthusiasm and wonder it once carried.</p>
+        <p>Here, I explore the real and the unreal—books, artistry, philosophy, cosmic mysteries, scattered clues, and parallel truths—alongside photographs captured through my own eyes. I am here to share thoughts, connect broken pieces of understanding, and think alongside real human beings rather than bots or algorithms. Instead of flattening the world into sterile minimalism, let us bring back the intrinsic layers of creativity, depth, and beauty—like stepping into a modern Renaissance of our own making.</p>
+      </section>
+
     </div>
-    <div class="scroll-cue" aria-hidden="true">
-      <span></span>
+  </article>
+</section>
+
+<!-- ================= 02 THE MIDNIGHT LIBRARY ================= -->
+<section class="chamber library" id="library" tabindex="-1" aria-labelledby="library-h">
+  <svg class="chart" aria-hidden="true"><use href="#chart"/></svg>
+  <div class="head">
+    <h2 class="h2" id="library-h">The Midnight Library</h2>
+    <p class="lede">A cabinet of open questions. Each drawer holds a clue, not a verdict.</p>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+  </div>
+  <div class="cabinet">
+    <div class="drawer">
+      <h3>Books</h3>
+      <p class="q">Which unlived life is waiting in the book you never opened?</p>
+      <p class="st">In preparation</p>
     </div>
-  </header>
+    <div class="drawer">
+      <h3>Artistry</h3>
+      <p class="q">What does a made thing hold that a copy cannot?</p>
+      <p class="st">In preparation</p>
+    </div>
+    <div class="drawer">
+      <h3>Mystery</h3>
+      <p class="q">What counts as evidence when only fragments survive?</p>
+      <p class="st">In preparation</p>
+    </div>
+    <div class="drawer">
+      <h3>Philosophy</h3>
+      <p class="q">If two readings of one clue both hold, must either give way?</p>
+      <p class="st">In preparation</p>
+    </div>
+  </div>
+</section>
 
-  <!-- ============ JOURNEY / STOPS ============ -->
-  <main class="journey">
+<!-- ================= 03 THE HUMAN SIGNAL ================= -->
+<section class="chamber signal" id="signal" tabindex="-1" aria-labelledby="signal-h">
+  <div class="head">
+    <h2 class="h2" id="signal-h">The Human Signal</h2>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+  </div>
+  <p class="big">If something here stays with you, write to me.</p>
+  <p class="small">No feeds, no counters, no bots. Only letters from real people.</p>
+  <a class="mail" href="mailto:you@email.com">you@email.com</a>
+  <p class="copy">© <span id="year"></span> Thomas Alexander</p>
+</section>
 
-    <article class="stop" id="stop-01">
-      <div class="stop-rail" aria-hidden="true"><span class="stop-marker"></span></div>
-      <div class="stop-media">
-        <img src="archway-hug.jpg" alt="A couple embracing under a stone archway at golden hour, with passersby in the background." loading="lazy">
-      </div>
-      <div class="stop-text">
-        <p class="stop-tag">STOP 01 · MUNICH · GOLDEN HOUR</p>
-        <p class="stop-quote">Freeze ❄️<br><span class="stop-quote-mark">🟢</span></p>
-        <p class="stop-hashtags">#love #candid #streetphotography</p>
-      </div>
-    </article>
+</main>
 
-    <article class="stop reverse" id="stop-02">
-      <div class="stop-rail" aria-hidden="true"><span class="stop-marker"></span></div>
-      <div class="stop-media">
-        <img src="plane-window.jpg" alt="An elderly man with a beard and glasses looking out an airplane window, a younger person visible behind him." loading="lazy">
-      </div>
-      <div class="stop-text">
-        <p class="stop-tag">STOP 02 · ALTITUDE UNKNOWN</p>
-        <p class="stop-poem">
-          Same view, different perception.<br>
-          Echoes of yesterday,<br>
-          Blank canvas of tomorrow.<br>
-          Some pain,<br>
-          Some love.<br>
-          Some sigh,<br>
-          Some relief.<br>
-          Respecting everyone, unique in their own way.<br>
-          One life. Be kind. Make memories, and die.
-        </p>
-      </div>
-    </article>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id);};
 
-    <article class="stop" id="stop-03">
-      <div class="stop-rail" aria-hidden="true"><span class="stop-marker"></span></div>
-      <div class="stop-media">
-        <img src="train-reading.jpg" alt="A man in a hat reading a book on a train, framed between two seats." loading="lazy">
-      </div>
-      <div class="stop-text">
-        <p class="stop-tag">STOP 03 · CARRIAGE FOUR</p>
-        <p class="stop-poem stop-poem--title">Between Rails… and… Tales</p>
-      </div>
-    </article>
+  /* footer year */
+  var y=$('year'); if(y) y.textContent=new Date().getFullYear();
 
-    <article class="stop reverse" id="stop-04">
-      <div class="stop-rail" aria-hidden="true"><span class="stop-marker"></span></div>
-      <div class="stop-media">
-        <img src="lake-sunset.jpg" alt="Silhouette of a couple embracing on a pier at sunset, lake and bare branches in view." loading="lazy">
-      </div>
-      <div class="stop-text">
-        <p class="stop-tag">STOP 04 · LAKE SHORE · LAST LIGHT</p>
-        <p class="stop-quote stop-quote--empty">— your words for this one —</p>
-      </div>
-    </article>
+  /* reading progress */
+  var bar=$('bar');
+  var onScroll=function(){
+    var st=window.pageYOffset||document.documentElement.scrollTop;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(st/h)*100:0)+'%';
+  };
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
-  </main>
+  /* which chamber is in view lights its node on the thread */
+  var links=[].slice.call(document.querySelectorAll('.coords a')), map={};
+  links.forEach(function(a){map[a.getAttribute('data-target')]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        links.forEach(function(a){a.classList.remove('on');a.removeAttribute('aria-current');});
+        var a=map[e.target.id]; if(a){a.classList.add('on');a.setAttribute('aria-current','true');}
+      });
+    },{rootMargin:'-45% 0px -45% 0px'});
+    ['threshold','studiolo','library','signal'].forEach(function(id){var el=$(id); if(el) io.observe(el);});
+  }
 
-  <!-- ============ FOOTER / DEPARTURE BOARD ============ -->
-  <footer class="departures">
-    <p class="departures-label">Next departure</p>
-    <p class="departures-line">Wherever you're looking.</p>
-    <nav class="departures-links">
-      <a href="https://www.instagram.com/thomasalexpaingott/" target="_blank" rel="noopener">Instagram</a>
-      <span class="dot">·</span>
-      <a href="mailto:you@email.com">Email</a>
-    </nav>
-    <p class="copyright">© <span id="year"></span> Thomas Alexander</p>
-  </footer>
+  /* night study / parchment folio */
+  var folio=$('folio'), modeBtns=[].slice.call(document.querySelectorAll('.mode button'));
+  function setMode(m,save){
+    folio.classList.toggle('night',m==='night');
+    modeBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===m));});
+    if(save){try{localStorage.setItem('thresholds-mode',m);}catch(e){}}
+  }
+  modeBtns.forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'),true);});});
+  try{var saved=localStorage.getItem('thresholds-mode'); if(saved==='night'||saved==='parchment') setMode(saved,false);}catch(e){}
 
-  <script src="script.js"></script>
+  /* entering the studiolo */
+  var curtain=$('curtain'), studiolo=$('studiolo');
+  $('enter').addEventListener('click',function(){
+    if(reduce){studiolo.scrollIntoView(); studiolo.focus({preventScroll:true}); return;}
+    curtain.classList.add('on');
+    setTimeout(function(){
+      window.scrollTo({top:studiolo.offsetTop-20,behavior:'instant'});
+      studiolo.focus({preventScroll:true});
+      curtain.classList.remove('on');
+    },780);
+  });
+
+  /* ---------- the threshold: a tesseract in a field of connected nodes ---------- */
+  var cv=$('scene'), hero=$('threshold'), readout=$('readout'), ctx=cv.getContext('2d');
+  var W=0,H=0,DPR=1,nodes=[],ringAngle=0;
+  var mouse={x:0,y:0,tx:0,ty:0,px:-9999,py:-9999};
+  var verts=[],edges=[],i,b,j;
+  for(i=0;i<16;i++) verts.push([(i&1?1:-1),(i&2?1:-1),(i&4?1:-1),(i&8?1:-1)]);
+  for(i=0;i<16;i++) for(b=0;b<4;b++){j=i^(1<<b); if(j>i) edges.push([i,j]);}
+  function rot(p,a,c,t){var cs=Math.cos(t),sn=Math.sin(t),x=p[a],y=p[c];p[a]=x*cs-y*sn;p[c]=x*sn+y*cs;}
+
+  var seed=11; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  function resize(){
+    var r=hero.getBoundingClientRect(); W=r.width; H=r.height;
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.max(38,Math.min(90,Math.round(W*H/17000)));
+    seed=11; nodes=[];
+    for(var k=0;k<n;k++) nodes.push({x:rnd()*W,y:rnd()*H,vx:(rnd()-.5)*.14,vy:(rnd()-.5)*.14,z:.25+rnd()*.75});
+    if(reduce) draw(0,true);
+  }
+
+  function draw(t,still){
+    ctx.clearRect(0,0,W,H);
+    var cx=W/2, cy=H*.47, m=Math.min(W,H), S=m*.23, k;
+
+    /* astrolabe ring, turning very slowly */
+    var R=m*.44;
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(still?0:t*0.000018);
+    ctx.strokeStyle='rgba(197,155,95,.2)'; ctx.lineWidth=.8;
+    ctx.beginPath(); ctx.arc(0,0,R,0,6.2832); ctx.moveTo(R*.93,0); ctx.arc(0,0,R*.93,0,6.2832); ctx.stroke();
+    ctx.beginPath();
+    for(k=0;k<180;k++){var a=k*Math.PI/90, long=(k%5===0), r1=R, r2=R*(long?1.035:1.017);
+      ctx.moveTo(Math.cos(a)*r1,Math.sin(a)*r1); ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);}
+    ctx.stroke(); ctx.restore();
+
+    /* connected nodes: broken pieces joined by thin gold threads */
+    var n=nodes.length, px=[], py=[], D=130, D2=D*D, d, dx, dy, al;
+    for(k=0;k<n;k++){
+      var o=nodes[k];
+      if(!still){o.x+=o.vx;o.y+=o.vy; if(o.x<0)o.x=W; if(o.x>W)o.x=0; if(o.y<0)o.y=H; if(o.y>H)o.y=0;}
+      px[k]=o.x+mouse.x*22*o.z; py[k]=o.y+mouse.y*22*o.z;
+    }
+    ctx.lineWidth=.7;
+    for(i=0;i<n;i++) for(j=i+1;j<n;j++){
+      dx=px[i]-px[j]; dy=py[i]-py[j]; var d2=dx*dx+dy*dy;
+      if(d2<D2){
+        d=Math.sqrt(d2); al=(1-d/D)*.17;
+        var mx=(px[i]+px[j])/2-mouse.px, my=(py[i]+py[j])/2-mouse.py;
+        if(mx*mx+my*my<28900) al*=2.6;
+        ctx.strokeStyle='rgba(197,155,95,'+al.toFixed(3)+')';
+        ctx.beginPath(); ctx.moveTo(px[i],py[i]); ctx.lineTo(px[j],py[j]); ctx.stroke();
+      }
+    }
+    ctx.fillStyle='rgba(197,155,95,1)';
+    for(k=0;k<n;k++){ctx.globalAlpha=.18+nodes[k].z*.35; ctx.beginPath(); ctx.arc(px[k],py[k],.7+nodes[k].z*1.1,0,6.2832); ctx.fill();}
+    ctx.globalAlpha=1;
+
+    /* the tesseract: sixteen points, thirty-two edges, turning through the fourth dimension */
+    var base=still?.9:t*.00011;
+    var aXW=base+mouse.y*.35, aYW=base*.7+mouse.x*.35, aZW=base*.45, aXY=.3+mouse.x*.1;
+    var pts=[], p, w, x, yy, z, f;
+    for(k=0;k<16;k++){
+      p=verts[k].slice();
+      rot(p,0,3,aXW); rot(p,1,3,aYW); rot(p,2,3,aZW); rot(p,0,1,aXY);
+      w=1/(2.6-p[3]); x=p[0]*w; yy=p[1]*w; z=p[2]*w; f=3.2/(3.2-z);
+      pts.push({x:cx+x*f*S*1.6,y:cy+yy*f*S*1.6,w:w});
+    }
+    ctx.lineWidth=1;
+    for(k=0;k<edges.length;k++){
+      var A=pts[edges[k][0]], B=pts[edges[k][1]], depth=(A.w+B.w)/2;
+      ctx.strokeStyle='rgba(197,155,95,'+(.16+depth*.26).toFixed(3)+')';
+      ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke();
+    }
+    ctx.fillStyle='rgba(222,186,126,.85)';
+    for(k=0;k<16;k++){ctx.beginPath(); ctx.arc(pts[k].x,pts[k].y,1.4+pts[k].w*1.3,0,6.2832); ctx.fill();}
+
+    /* coordinates readout */
+    if(readout && !still && (draw.last===undefined || t-draw.last>110)){
+      draw.last=t;
+      var dg=function(a){return (((a*180/Math.PI)%360)+360)%360;};
+      readout.textContent='XW '+dg(aXW).toFixed(1)+'°   YW '+dg(aYW).toFixed(1)+'°';
+    }
+  }
+
+  var running=false, raf=0, visible=true;
+  function frame(ts){
+    if(!running) return;
+    mouse.x+=(mouse.tx-mouse.x)*.05; mouse.y+=(mouse.ty-mouse.y)*.05;
+    draw(ts||0,false);
+    raf=requestAnimationFrame(frame);
+  }
+  function sync(){
+    var go=!reduce && visible && !document.hidden;
+    if(go&&!running){running=true; raf=requestAnimationFrame(frame);}
+    if(!go&&running){running=false; cancelAnimationFrame(raf);}
+  }
+  hero.addEventListener('mousemove',function(e){
+    var r=hero.getBoundingClientRect();
+    mouse.px=e.clientX-r.left; mouse.py=e.clientY-r.top;
+    mouse.tx=(mouse.px/r.width-.5)*2; mouse.ty=(mouse.py/r.height-.5)*2;
+  });
+  hero.addEventListener('mouseleave',function(){mouse.tx=0;mouse.ty=0;mouse.px=-9999;mouse.py=-9999;});
+  window.addEventListener('resize',function(){resize(); sync();});
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting; sync();},{threshold:0}).observe(hero);
+  }
+  resize(); if(reduce){draw(0,true);} sync();
+})();
+</script>
 </body>
 </html>
