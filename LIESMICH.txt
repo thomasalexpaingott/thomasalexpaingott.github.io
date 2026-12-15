@@ -1,7 +1,0 @@
-Ordner "profil" -> wird zu thomasalexpaingott.github.io/profil/
-Ihre Thresholds-Seite (index.html im Hauptordner) bleibt unveraendert.
-
-Noch hinzufuegen:
-  (Bosch-Logo ist bereits enthalten)
-  Lebenslauf_Thomas_Alexander.pdf  Ihr aktueller Lebenslauf
-Fehlt ein Logo, zeigt die Seite den Firmennamen als weisses Schild.
